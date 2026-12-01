@@ -79,7 +79,7 @@ In tutti i giochi la dodicesima parte, l'ultima, è lo stesso gioco riscritto co
 
 ### Come usarla
 
-L'app è tutta in un file: apri `index.html` nel browser. Accanto ci sono solo le icone, il manifest e il service worker, per installarla e usarla offline. La prima volta serve la connessione a internet, perché l'interprete Python viene scaricato all'apertura; poi resta salvato.
+L'app è tutta in un file: apri `index.html` nel browser. Accanto ci sono le icone, il manifest e il service worker, per installarla e usarla offline, e la cartella `sorgenti/` con il codice da cui nasce la pagina e le prove automatiche (vedi `sorgenti/README.md`). La prima volta serve la connessione a internet, perché l'interprete Python viene scaricato all'apertura; poi resta salvato.
 
 Per metterla online gratis: su GitHub vai in **Settings → Pages**, scegli il branch `main` e la cartella `/ (root)`.
 
@@ -160,7 +160,7 @@ In every game the twelfth part, the last one, is the same game written again wit
 
 ### How to use it
 
-The whole app is one file: open `index.html` in a browser. Next to it there are only the icons, the manifest and the service worker, to install it and use it offline. The first time you need an internet connection, because the Python interpreter is downloaded when the page opens; after that it stays saved.
+The whole app is one file: open `index.html` in a browser. Next to it there are the icons, the manifest and the service worker, to install it and use it offline, and the `sorgenti/` folder ("sources") with the code the page is built from and the automatic tests (see `sorgenti/README.md`, in Italian). The first time you need an internet connection, because the Python interpreter is downloaded when the page opens; after that it stays saved.
 
 To put it online for free: on GitHub go to **Settings → Pages**, pick the `main` branch and the `/ (root)` folder.
 

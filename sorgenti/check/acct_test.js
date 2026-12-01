@@ -1,0 +1,32 @@
+const D = require("./load.js")();
+let fails = 0; const bad = (m) => { fails++; console.log("FAIL", m); };
+(async () => {
+  const { record, recovery } = await D.makeAccount("ada", "segreto123");
+  if (!/^[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}$/.test(recovery)) bad("recovery format " + recovery);
+  if (JSON.stringify(record).includes("segreto123") || JSON.stringify(record).includes(recovery)) bad("secret stored in clear");
+  if (!(await D.checkPassword(record, "segreto123"))) bad("right password rejected");
+  if (await D.checkPassword(record, "segreto124")) bad("wrong password accepted");
+  if (!(await D.checkRecovery(record, recovery.toLowerCase().replace(/-/g, " ")))) bad("recovery code (typed loosely) rejected");
+  if (await D.checkRecovery(record, "AAAA-BBBB-CCCC")) bad("wrong recovery accepted");
+  const code2 = await D.newRecovery(record);
+  if (await D.checkRecovery(record, recovery) || !(await D.checkRecovery(record, code2))) bad("new recovery code must replace the old one");
+  const r2 = (await D.makeAccount("bob", "segreto123")).record;
+  if (r2.hash === record.hash) bad("same password must give different hashes (salt)");
+  if (D.normUser("  Lorenzo_1 ") !== "lorenzo_1" || !D.validUser("lorenzo_1") || D.validUser("lo") || D.validUser("ciao mondo")) bad("username rules");
+  // merge
+  const a = { stars: { how: 2, rules: 3 }, bytes: 999, code: { "it:print": "A" }, codeAt: { "it:print": 10 }, programs: [{ id: "p1", name: "a.py", code: "1", mtime: 5 }], tutorialDone: false, lang: "it", theme: "dark", courseVer: D.COURSE_VER };
+  const b = { stars: { how: 3, comments: 1 }, bytes: 5, code: { "it:print": "B", "it:var": "V" }, codeAt: { "it:print": 20, "it:var": 1 }, programs: [{ id: "p1", name: "a.py", code: "2", mtime: 9 }, { id: "p2", name: "b.py", code: "x", mtime: 1 }], tutorialDone: true, lang: "en", theme: "light", courseVer: D.COURSE_VER };
+  const m = D.mergeStates(a, b);
+  if (m.stars.how !== 3 || m.stars.rules !== 3 || m.stars.comments !== 1) bad("stars max " + JSON.stringify(m.stars));
+  if (m.bytes !== D.totalBytes(m.stars) || m.bytes !== (64 + 96) * 2 + (64 + 32)) bad("bytes recomputed " + m.bytes);
+  if (m.code["it:print"] !== "B" || m.code["it:var"] !== "V") bad("newer code wins " + JSON.stringify(m.code));
+  if (m.programs.length !== 2 || m.programs.find((p) => p.id === "p1").code !== "2") bad("programs merged by newest");
+  if (!m.tutorialDone || m.lang !== "it" || m.theme !== "dark") bad("flags and local prefs");
+  const m2 = D.mergeStates(b, a);
+  if (JSON.stringify(Object.keys(m2.stars).sort()) !== JSON.stringify(Object.keys(m.stars).sort()) || m2.bytes !== m.bytes) bad("merge is symmetric for progress");
+  const old = D.mergeStates(a, Object.assign({}, b, { courseVer: undefined }));
+  if (old.code["it:print"] !== "A" || old.code["it:var"] !== undefined || old.stars.comments !== 1) bad("drafts of an older course must be ignored, stars kept " + JSON.stringify(old.code));
+  const e = D.mergeStates({}, { stars: { nope: 3, how: 7 } });
+  if (e.stars.nope || e.stars.how !== 3) bad("merge ignores unknown levels and caps stars");
+  console.log(fails ? fails + " problem(s)" : "ACCOUNTS: ALL OK");
+})();

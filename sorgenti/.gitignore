@@ -1,0 +1,10 @@
+# made by the build and by the tests, never kept
+palestra-python.html
+site_upd/
+__pycache__/
+check/index.html
+check/test_index.html
+check/shots/
+check/.pyrun/
+check/*.txt
+check/version.json

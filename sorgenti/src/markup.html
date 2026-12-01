@@ -1,0 +1,108 @@
+
+
+<div class="wrap">
+  <header class="hud">
+    <div class="brand">
+      <h1 class="logo" data-th="brand">AR<span>CODE</span></h1>
+      <small id="pyver"></small>
+    </div>
+    <div class="hright">
+      <div class="seg" role="tablist">
+        <button id="tab-lessons" role="tab" aria-selected="true" data-t="tabLessons">Mondi</button>
+        <button id="tab-lab" role="tab" aria-selected="false" data-t="tabLab">Lab</button>
+      </div>
+      <button class="rank" id="rank" type="button" aria-haspopup="dialog"><span class="rname" id="rank-name"></span><span class="rbar" aria-hidden="true"><i id="rank-bar"></i></span><span class="rbytes" id="rank-bytes"></span></button>
+      <button class="acct-btn" id="acct-btn"></button>
+      <button class="icon-btn" id="sound" aria-pressed="true"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 7.5v5h3.2L10.5 16V4L6.2 7.5z" fill="currentColor"/><path class="waves" d="M13 7.2a3.6 3.6 0 0 1 0 5.6M15.3 4.8a7 7 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="mute" d="M13.2 7.5l4.5 5M17.7 7.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button class="icon-btn" id="open-settings"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="6" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="14" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+  </header>
+
+  <section class="worlds" id="worlds" hidden></section>
+  <section class="map" id="map" hidden></section>
+
+  <div class="grid" id="grid">
+    <section class="panel" id="panel" aria-live="polite"></section>
+
+    <section class="work">
+      <section class="quest" id="quest" aria-live="polite" hidden></section>
+      <div class="editor-card" id="editor-card">
+        <div class="bar">
+          <div class="file"><span class="dot"></span><b id="fname">lezione.py</b></div>
+          <div class="row">
+            <span class="kbd" id="kbdhint"></span>
+            <button class="btn" id="copy" data-t="copy">Copia</button>
+            <button class="btn" id="reset" data-t="reset">Ripristina</button>
+            <button class="btn primary" id="run" disabled data-t="run">▶ Esegui</button>
+          </div>
+        </div>
+        <div class="editor">
+          <pre class="gutter" id="gutter" aria-hidden="true">1</pre>
+          <div class="code-wrap">
+            <pre class="hl" id="hlpre" aria-hidden="true"><code id="hl"></code></pre>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" data-ta="editorAria"></textarea>
+          </div>
+        </div>
+        <div class="symbar" id="symbar" role="toolbar" data-ta="symAria"></div>
+      </div>
+
+      <div class="split" id="split" role="separator" aria-orientation="horizontal" tabindex="0" data-ta="splitAria"></div>
+      <div class="term-card" id="term-card">
+        <div class="bar">
+          <div class="file"><span class="tprompt" aria-hidden="true">&gt;_</span><b data-t="termTitle">terminale</b><span class="thint" data-t="termHint"></span></div>
+          <div class="row">
+            <button class="tbtn stop" id="stop" hidden data-t="stop">■ Ferma</button>
+            <button class="tbtn" id="tut-btn" data-t="tutorialBtn">▶ Tutorial</button>
+            <button class="tbtn" id="restart" data-t="restart">Riavvia</button>
+            <button class="tbtn" id="clear" data-t="clear">Pulisci</button>
+            <button class="tbtn" id="expand">⤢ Schermo intero</button>
+          </div>
+        </div>
+        <div id="term" role="log" data-ta="termAria"></div>
+      </div>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+</div>
+
+<div class="intro" id="intro" hidden>
+  <div class="intro-top">
+    <div class="intro-lang" role="group" aria-label="Lingua / Language"><button data-il="it">IT</button><button data-il="en">EN</button></div>
+    <button class="intro-skip" id="intro-skip" data-t="introSkip">Salta ›</button>
+  </div>
+  <div class="intro-main">
+    <h1 class="intro-logo" data-th="brand"></h1>
+    <p class="intro-tag" data-t="introTag"></p>
+    <div class="intro-win">
+      <div class="intro-bar" aria-hidden="true"><i></i><i></i><i></i><span>arcode.py</span></div>
+      <div class="intro-stage">
+        <canvas id="intro-cv" width="300" height="100" role="img" data-ta="introAria"></canvas>
+        <p class="intro-out" id="intro-out" aria-hidden="true"></p>
+      </div>
+    </div>
+    <p class="intro-hello" id="intro-hello" role="status" hidden></p>
+    <section class="intro-card" id="intro-card" aria-labelledby="acct-title" hidden></section>
+  </div>
+</div>
+
+<div class="intro scene" id="scene" role="dialog" aria-modal="true" aria-labelledby="scene-tag" hidden>
+  <div class="intro-top">
+    <span class="scene-tag" id="scene-tag"></span>
+    <button class="intro-skip" id="scene-skip" data-t="introSkip">Salta ›</button>
+  </div>
+  <div class="intro-main">
+    <div class="intro-win">
+      <div class="intro-bar" aria-hidden="true"><i></i><i></i><i></i><span>sala_giochi.db</span></div>
+      <div class="intro-stage"><canvas id="scene-cv" width="300" height="100" role="img"></canvas></div>
+    </div>
+    <p class="scene-say" id="scene-say"></p>
+    <button class="btn primary scene-go" id="scene-go" aria-describedby="scene-say"></button>
+  </div>
+</div>
+
+<div class="overlay" id="cele" hidden><div class="ocard cele" role="dialog" aria-modal="true" aria-labelledby="cele-title"></div></div>
+<div class="overlay" id="acct" hidden><div class="ocard setcard" role="dialog" aria-modal="true" aria-labelledby="acct-title"></div></div>
+<div class="overlay" id="ranks" hidden><div class="ocard setcard rkcard" role="dialog" aria-modal="true" aria-labelledby="ranks-title"></div></div>
+<div class="overlay" id="projects" hidden><div class="ocard projcard" role="dialog" aria-modal="true" aria-labelledby="proj-title"></div></div>
+<div class="overlay" id="settings" hidden><div class="ocard setcard" role="dialog" aria-modal="true" aria-labelledby="set-title"></div></div>
+
